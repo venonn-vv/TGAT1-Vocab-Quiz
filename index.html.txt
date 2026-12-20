@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGAT1 Vocab Arcade — Red &amp; Yellow Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-950: #450a0a;
+      --red-900: #7f1d1d;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --yellow-500: #eab308;
+      --yellow-400: #facc15;
+      --yellow-200: #fef08a;
+      --cream: #fffbeb;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --green-700: #047857;
+      --green-50: #ecfdf5;
+      --rose-800: #991b1b;
+      --rose-50: #fef2f2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(250, 204, 21, 0.25), transparent 36%),
+        radial-gradient(circle at 86% 10%, rgba(254, 240, 138, 0.16), transparent 32%),
+        linear-gradient(160deg, var(--red-950) 0%, var(--red-700) 52%, var(--red-900) 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-arcade {
+      font-family: "Chakra Petch", "Noto Sans Thai", sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(69, 10, 10, 0.96);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--yellow-400);
+      border: 2px solid var(--yellow-200);
+      color: var(--red-900);
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #a16207;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      color: var(--yellow-200);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 14px 44px;
+    }
+
+    .card {
+      background: rgba(255, 251, 235, 0.98);
+      border: 3px solid var(--yellow-400);
+      border-radius: 24px;
+      box-shadow: 0 9px 0 var(--red-900), 0 18px 36px rgba(0, 0, 0, 0.35);
+      padding: 20px;
+    }
+
+    .card-sm {
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 18px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, var(--yellow-200) 0%, var(--yellow-400) 58%, var(--yellow-500) 100%);
+      border: 2px solid #a16207;
+      color: var(--red-900);
+      box-shadow: 0 5px 0 #a16207;
+    }
+    .btn-yellow:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-yellow:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #a16207;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, var(--red-600) 0%, var(--red-700) 65%, var(--rose-800) 100%);
+      border: 2px solid var(--red-900);
+      color: var(--yellow-200);
+      box-shadow: 0 5px 0 var(--red-900);
+    }
+    .btn-red:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-red:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--red-900);
+    }
+
+    .btn-ghost {
+      background: #fef3c7;
+      border: 2px solid #d97706;
+      color: var(--red-900);
+      box-shadow: 0 3px 0 #b45309;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: #fde68a;
+    }
+    .btn-ghost:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b45309;
+    }
+
+    .btn-sound {
+      background: var(--red-900);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      color: var(--yellow-200);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Layout Helpers */
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .grid-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mode-card {
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--yellow-200);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-red {
+      background: var(--red-600);
+      color: var(--yellow-200);
+      border: 1px solid var(--yellow-400);
+    }
+    .pill-amber {
+      background: #fef3c7;
+      color: var(--red-900);
+      border: 1px solid #f59e0b;
+    }
+    .pill-dark {
+      background: var(--red-900);
+      color: var(--yellow-200);
+    }
+
+    /* Choices */
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 3px solid #e7e5e4;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 5px 0 #d6d3d1;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.1s ease, background-color 0.1s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--yellow-400);
+      background: #fefce8;
+      transform: translateY(-2px);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .choice-letter-a {
+      background: var(--red-600);
+      color: var(--yellow-200);
+    }
+    .choice-letter-b {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      border: 1px solid #a16207;
+    }
+    .choice-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .choice-correct {
+      background: var(--green-50) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 5px 0 var(--green-700) !important;
+    }
+    .choice-wrong {
+      background: var(--rose-50) !important;
+      border-color: var(--red-600) !important;
+      box-shadow: 0 5px 0 var(--rose-800) !important;
+    }
+
+    .question-word {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      color: var(--red-900);
+      margin: 4px 0 8px;
+      word-break: break-word;
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .feedback-ok {
+      background: var(--green-50);
+      border-color: #34d399;
+      color: #065f46;
+    }
+    .feedback-bad {
+      background: var(--rose-50);
+      border-color: #f87171;
+      color: var(--rose-800);
+    }
+
+    /* Streak animations */
+    @keyframes steakShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+    .steak-shake {
+      animation: steakShake 0.4s ease-in-out;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+    .streak-popup {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      animation: floatUp 0.9s ease-out forwards;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Non-blocking Unlimited 15-streak floating toast */
+    @keyframes seatFloatFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 28px) scale(0.94);
+      }
+      14% {
+        opacity: 1;
+        transform: translate(-50%, -4px) scale(1.03);
+      }
+      58% {
+        opacity: 1;
+        transform: translate(-50%, -18px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -64px) scale(0.98);
+      }
+    }
+    .seat-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22%;
+      z-index: 9500;
+      pointer-events: none;
+      user-select: none;
+      max-width: min(92vw, 520px);
+      padding: 14px 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--yellow-200) 0%, var(--yellow-400) 58%, var(--yellow-500) 100%);
+      border: 3px solid var(--red-900);
+      box-shadow: 0 8px 0 var(--red-900), 0 18px 34px rgba(0, 0, 0, 0.35);
+      color: var(--red-900);
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(18px, 3.6vw, 26px);
+      line-height: 1.3;
+      white-space: nowrap;
+      animation: seatFloatFade 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Review List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .review-item {
+      border-radius: 14px;
+      border: 2px solid #e7e5e4;
+      background: #ffffff;
+      padding: 12px 14px;
+    }
+    .review-item.is-wrong {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    /* Overlay Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: auto;
+    }
+    .overlay-card {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: var(--red-900);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 16px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHomeBtn" type="button" class="brand-btn">
+        <span class="brand-badge font-arcade">T1</span>
+        <span>
+          <span class="brand-title font-arcade" style="display:block;">TGAT1 VOCAB ARCADE</span>
+          <span class="brand-sub" style="display:block;">B1–B2 • 180 คำศัพท์ / สำนวน / กริยาวลี</span>
+        </span>
+      </button>
+      <button id="soundToggleBtn" type="button" class="btn-sound">🔊 เสียงเปิด</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: HOME -->
+    <section id="homeScreen" class="stack">
+      <div class="card">
+        <div class="row-wrap" style="align-items: stretch;">
+          <div style="flex: 1 1 320px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="pill pill-red">🔥 โหมดแนะนำ • UNLIMITED</span>
+              <span class="pill pill-amber">แปล 2 ชอยส์</span>
+            </div>
+            <h1 class="font-arcade" style="margin:0 0 6px; font-size: clamp(26px, 4.5vw, 38px); color: var(--red-900);">
+              Unlimited รวมทุกหมวด
+            </h1>
+            <p style="margin:0; font-size:14px; color:var(--muted); line-height:1.55;">
+              เล่นต่อเนื่องไม่จำกัดข้อ รวมคำศัพท์ สำนวน และกริยาวลีระดับ B1–B2 สุ่มวนไม่ซ้ำรอบ พร้อมปุ่ม
+              <strong>⏹ จบรอบทันที (End Run)</strong>
+            </p>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <button type="button" data-mode="unlimited" class="mode-btn btn btn-yellow" style="padding:16px 24px; font-size:16px;">
+              ♾️ เริ่ม Unlimited เลย
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-modes">
+        <button type="button" data-mode="mixed" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">🎲</span>
+            <span class="pill pill-amber">15 ข้อ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">โหมดผสม (Mixed)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">รวม 3 หมวดในรอบเดียว</div>
+        </button>
+
+        <button type="button" data-mode="vocab" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">📘</span>
+            <span class="pill pill-amber">15 ข้อ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">คำศัพท์ B1–B2</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">60 คำศัพท์ออกบ่อย TGAT1</div>
+        </button>
+
+        <button type="button" data-mode="idiom" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">💬</span>
+            <span class="pill pill-amber">15 ข้อ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">สำนวน (Idioms)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">60 สำนวนเปรียบเทียบ</div>
+        </button>
+
+        <button type="button" data-mode="phrasal" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">⚡</span>
+            <span class="pill pill-amber">15 ข้อ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">กริยาวลี (Phrasal Verbs)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">60 วลี verb + preposition</div>
+        </button>
+
+        <button type="button" data-mode="timed" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">⏱️</span>
+            <span class="pill pill-red">60 วิ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">จับเวลา 60 วิ (Timed)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">ทำ Steak ให้ยาวที่สุดใน 60 วิ</div>
+        </button>
+
+        <button type="button" data-mode="survival" class="mode-btn card card-sm mode-card">
+          <div class="row-wrap" style="margin-bottom:6px;">
+            <span style="font-size:22px;">❤️</span>
+            <span class="pill pill-red">3 หัวใจ</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; color:var(--red-900);">เอาชีวิตรอด 3 หัวใจ</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">ผิดครบ 3 ครั้งจบรอบทันที</div>
+        </button>
+      </div>
+
+      <div class="card card-sm row-wrap">
+        <div style="font-size:13px; font-weight:700; color:var(--muted);">
+          คำศัพท์ที่เห็นในรอบนี้: <strong id="seenProgressText" style="color:var(--red-900);">0 / 180</strong>
+        </div>
+        <button id="resetCycleBtn" type="button" class="btn btn-ghost" style="padding:8px 14px; font-size:12px;">
+          🔄 รีเซ็ตรอบคำศัพท์
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: GAMEPLAY -->
+    <section id="gameScreen" class="stack hidden">
+      <div class="card card-sm row-wrap">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span id="modeBadge" class="pill pill-red">UNLIMITED ∞</span>
+          <span id="progressBadge" class="pill pill-amber">ข้อที่ 1</span>
+          <span id="timerBadge" class="pill pill-red hidden">⏱️ 60s</span>
+          <span id="livesBadge" class="pill pill-red hidden">❤️❤️❤️</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button id="endRunBtn" type="button" class="btn btn-ghost" style="padding:8px 14px; font-size:12px;">
+            จบเกม &amp; สรุป
+          </button>
+          <button id="endRunImmediateBtn" type="button" class="btn btn-yellow hidden" style="padding:9px 15px; font-size:13px;">
+            ⏹ จบรอบทันที (End Run)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div id="streakCard" class="card card-sm" style="text-align:center; position:relative;">
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">STEAK ปัจจุบัน</div>
+          <div id="hudStreak" class="font-arcade" style="font-size:30px; font-weight:700; color:var(--red-600);">🥩 0</div>
+          <div id="streakPopup" class="streak-popup hidden"></div>
+        </div>
+        <div class="card card-sm" style="text-align:center;">
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">STEAK สูงสุดรอบนี้</div>
+          <div id="hudBestRunStreak" class="font-arcade" style="font-size:30px; font-weight:700; color:#b45309;">🥩 0</div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;">
+          <span id="itemCategoryTag" class="pill pill-amber">VOCAB</span>
+          <span id="itemLevelTag" class="pill pill-dark">B1</span>
+        </div>
+        <div style="font-size:13px; font-weight:700; color:var(--muted);">
+          คำนี้แปลว่าอะไร? (กด <span class="kbd">A</span> / <span class="kbd">B</span> หรือ <span class="kbd">←</span> / <span class="kbd">→</span>)
+        </div>
+        <h2 id="questionWord" class="question-word font-arcade">ambiguous</h2>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button id="choiceA" type="button" class="choice-btn">
+            <span class="choice-letter choice-letter-a font-arcade">A</span>
+            <span id="choiceAText" class="choice-text">ตัวเลือก A</span>
+          </button>
+          <button id="choiceB" type="button" class="choice-btn">
+            <span class="choice-letter choice-letter-b font-arcade">B</span>
+            <span id="choiceBText" class="choice-text">ตัวเลือก B</span>
+          </button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box hidden" style="margin-top:16px;">
+          <div id="feedbackTitle" style="font-weight:800; font-size:15px;"></div>
+          <div id="feedbackExplain" style="font-size:13px; margin-top:4px;"></div>
+          <div id="feedbackExample" style="font-size:12px; font-style:italic; margin-top:4px; opacity:0.9;"></div>
+        </div>
+
+        <div id="nextRow" class="hidden" style="margin-top:16px;">
+          <button id="nextBtn" type="button" class="btn btn-red" style="padding:13px 28px; font-size:15px;">
+            ข้อต่อไป ➜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SUMMARY -->
+    <section id="summaryScreen" class="stack hidden">
+      <div class="card" style="text-align:center;">
+        <span class="pill pill-red">RUN COMPLETED</span>
+        <h2 class="font-arcade" style="margin:10px 0 14px; font-size:clamp(26px, 4.5vw, 36px); color:var(--red-900);">
+          สรุปผลการเล่น
+        </h2>
+        <div class="grid-3">
+          <div class="card-sm" style="background:#fef3c7; border:2px solid #f59e0b;">
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">Steak สูงสุดรอบนี้</div>
+            <div id="sumRunStreak" class="font-arcade" style="font-size:26px; font-weight:700; color:var(--red-600);">🥩 0</div>
+          </div>
+          <div class="card-sm" style="background:#fef3c7; border:2px solid #f59e0b;">
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">ความแม่นยำ</div>
+            <div id="sumAccuracy" class="font-arcade" style="font-size:26px; font-weight:700; color:var(--green-700);">0%</div>
+          </div>
+          <div class="card-sm" style="background:#fef3c7; border:2px solid #f59e0b;">
+            <div style="font-size:11px; font-weight:700; color:var(--muted);">ตอบถูก / ทั้งหมด</div>
+            <div id="sumRatio" class="font-arcade" style="font-size:26px; font-weight:700; color:var(--red-900);">0 / 0</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:18px;">
+          <button id="playAgainBtn" type="button" class="btn btn-yellow">🔁 เล่นอีกครั้ง</button>
+          <button id="backHomeBtn" type="button" class="btn btn-ghost">🏠 กลับหน้าโหมด</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-wrap" style="margin-bottom:12px;">
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--red-900);">
+            ทบทวนคำศัพท์ (<span id="reviewCountText">0</span> ข้อ)
+          </h3>
+          <div style="display:flex; gap:8px;">
+            <button id="filterAllBtn" type="button" class="btn btn-red" style="padding:7px 13px; font-size:12px;">ทั้งหมด</button>
+            <button id="filterWrongBtn" type="button" class="btn btn-ghost" style="padding:7px 13px; font-size:12px;">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- UNLIMITED 5-WRONG OVERLAY -->
+  <div id="dek71Overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dek71Title">
+    <div class="card overlay-card">
+      <span class="pill pill-red">BOOOOOO! • ผิดติดกัน <span id="dek71Count">5</span> ข้อ</span>
+      <h2 id="dek71Title" class="font-arcade" style="margin:12px 0 8px; font-size:38px; color:var(--red-900);">
+        สวัสดีdek71
+      </h2>
+      <p style="margin:0 0 18px; font-size:14px; font-weight:700; color:var(--muted);">
+        โหมด Unlimited จับได้ว่าคุณตอบผิดติดต่อกันครบ 5 ข้อแล้ว!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <button id="dek71ReplayBtn" type="button" class="btn btn-ghost">📢 โห่อีกที</button>
+        <button id="dek71ContinueBtn" type="button" class="btn btn-yellow">เล่นต่อ ➜</button>
+        <button id="dek71EndBtn" type="button" class="btn btn-red">⏹ จบรอบทันที</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING UNLIMITED 15-STREAK TOAST -->
+  <div id="seatToast" class="seat-toast hidden" aria-hidden="true">
+    🎉 ยินดีด้วยคุณมีที่เรียนแล้ว
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "tgat1_arcade_seen_v1";
+
+      // -----------------------------------------------------------------------
+      // 1. WORD BANK (180 UNIQUE B1-B2 ITEMS: 60 VOCAB, 60 IDIOM, 60 PHRASAL)
+      // -----------------------------------------------------------------------
+      const WORD_BANK = [
+        // VOCAB (60)
+        { id: "v01", cat: "vocab", level: "B2", word: "ambiguous", meaning: "คลุมเครือ กำกวม ตีความได้หลายแง่", distractor: "ชัดเจน ตรงไปตรงมา ไม่ซับซ้อน", explain: "ใช้อธิบายข้อความหรือคำพูดที่ยังไม่ชัดเจน", example: "Her reply was too ambiguous to tell if she agreed." },
+        { id: "v02", cat: "vocab", level: "B2", word: "feasible", meaning: "เป็นไปได้จริงในทางปฏิบัติ", distractor: "เป็นไปไม่ได้ในทางปฏิบัติ", explain: "มักใช้กับแผนงาน งบประมาณ หรือโครงการ", example: "Solar buses are feasible if funding is approved." },
+        { id: "v03", cat: "vocab", level: "B2", word: "detrimental", meaning: "ส่งผลเสียหรือเป็นอันตราย", distractor: "ช่วยส่งเสริมให้เติบโตอย่างรวดเร็ว", explain: "มักตามด้วย to เช่น detrimental to health", example: "Sleep deprivation is detrimental to exam focus." },
+        { id: "v04", cat: "vocab", level: "B1", word: "reluctant", meaning: "ลังเล ไม่เต็มใจทำ", distractor: "กระตือรือร้นและอยากทำทันที", explain: "มักใช้กับ reluctant to + V1", example: "He was reluctant to speak in front of the crowd." },
+        { id: "v05", cat: "vocab", level: "B2", word: "concise", meaning: "กระชับ ได้ใจความ ชัดเจน", distractor: "ยืดเยื้อ วกวน ใช้คำฟุ่มเฟือย", explain: "คำชมงานเขียนหรือการนำเสนอที่สั้นแต่ครบ", example: "Please write a concise summary of the report." },
+        { id: "v06", cat: "vocab", level: "B2", word: "inevitable", meaning: "หลีกเลี่ยงไม่ได้ ต้องเกิดขึ้น", distractor: "เกิดขึ้นได้ยากมากหรือเป็นเรื่องบังเอิญ", explain: "ใช้กับผลลัพธ์ที่คาดเดาได้ว่าจะเกิด", example: "Traffic delays are inevitable during rush hour." },
+        { id: "v07", cat: "vocab", level: "B1", word: "substantial", meaning: "มากพอสมควร มีนัยสำคัญ", distractor: "เล็กน้อยมากจนแทบไม่ส่งผล", explain: "ใช้กับจำนวนเงิน การเปลี่ยนแปลง หรือความช่วยเหลือ", example: "They made a substantial donation to the school." },
+        { id: "v08", cat: "vocab", level: "B2", word: "plausible", meaning: "ฟังดูสมเหตุสมผล น่าเชื่อถือ", distractor: "เหลวไหล ไร้เหตุผลโดยสิ้นเชิง", explain: "ใช้กับคำอธิบายหรือข้ออ้างที่พอเป็นไปได้", example: "That sounds like a plausible excuse." },
+        { id: "v09", cat: "vocab", level: "B2", word: "undermine", meaning: "บ่อนทำลาย ทำให้ weak ลง", distractor: "เสริมสร้างความแข็งแกร่งให้มั่นคง", explain: "ใช้กับความมั่นใจ ชื่อเสียง หรือระบบ", example: "Rumors can undermine trust within a team." },
+        { id: "v10", cat: "vocab", level: "B1", word: "versatile", meaning: "อเนกประสงค์ ปรับใช้ได้หลายอย่าง", distractor: "ใช้งานได้เฉพาะทางเดียวเท่านั้น", explain: "ใช้ได้ทั้งกับคน เครื่องมือ และทักษะ", example: "English is a versatile skill for global careers." },
+        { id: "v11", cat: "vocab", level: "B2", word: "exaggerate", meaning: "พูดเกินจริง ทำให้ดูใหญ่โตเกินไป", distractor: "ย่อส่วนให้เล็กลงกว่าความเป็นจริง", explain: "การแต่งเติมให้เกินเหตุ", example: "Don't exaggerate the problem before checking facts." },
+        { id: "v12", cat: "vocab", level: "B2", word: "pragmatic", meaning: "เน้นความเป็นจริงและใช้ได้ผล", distractor: "เพ้อฝัน ไม่สนใจความเป็นจริง", explain: "ตรงข้ามกับ idealistic", example: "We need a pragmatic solution within our budget." },
+        { id: "v13", cat: "vocab", level: "B1", word: "scarce", meaning: "ขาดแคลน หายาก มีไม่เพียงพอ", distractor: "มีเหลือเฟือ ล้นตลาด", explain: "มักใช้กับทรัพยากร น้ำ หรือเวลา", example: "Clean water is scarce in the dry season." },
+        { id: "v14", cat: "vocab", level: "B2", word: "compulsory", meaning: "ภาคบังคับ ต้องทำตามกฎ", distractor: "สมัครใจ จะทำหรือไม่ทำก็ได้", explain: "ตรงข้ามกับ optional / voluntary", example: "Safety helmets are compulsory on this site." },
+        { id: "v15", cat: "vocab", level: "B2", word: "ambitious", meaning: "ทะเยอทะยาน ตั้งเป้าสูง", distractor: "เฉื่อยชา ไม่มีความทะเยอทะยาน", explain: "ใช้ได้ทั้งความหมายบวกและท้าทาย", example: "She has an ambitious plan to study abroad." },
+        { id: "v16", cat: "vocab", level: "B1", word: "credible", meaning: "น่าเชื่อถือ มีหลักฐานรองรับ", distractor: "น่าสงสัย ไม่น่าไว้วางใจ", explain: "มักใช้กับแหล่งข่าวหรือพยาน", example: "Cite only credible sources in your essay." },
+        { id: "v17", cat: "vocab", level: "B2", word: "deteriorate", meaning: "เสื่อมโทรมลง แย่ลงเรื่อย ๆ", distractor: "ฟื้นตัวดีขึ้นอย่างรวดเร็ว", explain: "ใช้กับสุขภาพ สภาพอากาศ หรือความสัมพันธ์", example: "Road conditions deteriorated after the storm." },
+        { id: "v18", cat: "vocab", level: "B2", word: "fluctuate", meaning: "ผันผวน ขึ้น ๆ ลง ๆ ไม่คงที่", distractor: "คงที่ ไม่เปลี่ยนแปลงเลย", explain: "มักใช้กับราคา น้ำหนัก หรืออุณหภูมิ", example: "Fuel prices fluctuate every week." },
+        { id: "v19", cat: "vocab", level: "B1", word: "genuine", meaning: "แท้จริง จริงใจ ไม่เสแสร้ง", distractor: "ปลอมแปลง เสแสร้งหลอกลวง", explain: "ใช้ได้กับอารมณ์ สินค้า หรือมิตรภาพ", example: "His apology sounded completely genuine." },
+        { id: "v20", cat: "vocab", level: "B2", word: "hinder", meaning: "ขัดขวาง ทำให้ล่าช้า", distractor: "อำนวยความสะดวก เร่งให้เร็วขึ้น", explain: "คล้าย obstruct หรือ impede", example: "Heavy rain hindered the rescue operation." },
+        { id: "v21", cat: "vocab", level: "B2", word: "mitigate", meaning: "บรรเทา ลดความรุนแรงลง", distractor: "ซ้ำเติม ทำให้เลวร้ายยิ่งขึ้น", explain: "มักใช้กับความเสี่ยงหรือผลกระทบ", example: "Trees help mitigate urban heat." },
+        { id: "v22", cat: "vocab", level: "B1", word: "obsolete", meaning: "ล้าสมัย ถูกแทนที่แล้ว", distractor: "ทันสมัย ล้ำยุคที่สุด", explain: "ใช้กับเทคโนโลยีหรืออุปกรณ์", example: "Fax machines are largely obsolete now." },
+        { id: "v23", cat: "vocab", level: "B2", word: "prevalent", meaning: "แพร่หลาย พบได้ทั่วไป", distractor: "หายากมาก แทบไม่เคยเจอ", explain: "ใช้กับแนวโน้มหรือปัญหาสังคม", example: "Smartphones are prevalent among students." },
+        { id: "v24", cat: "vocab", level: "B2", word: "redundant", meaning: "ซ้ำซ้อน หรือถูกเลิกจ้างเพราะตำแหน่งยุบ", distractor: "จำเป็นขาดไม่ได้ในทุกขั้นตอน", explain: "มี 2 ความหมายหลักตามบริบท", example: "Remove redundant words to save space." },
+        { id: "v25", cat: "vocab", level: "B1", word: "resilient", meaning: "ฟื้นตัวเร็ว ยืดหยุ่นต่อวิกฤต", distractor: "เปราะบาง แตกหักง่าย", explain: "ใช้กับคน ชุมชน หรือเศรษฐกิจ", example: "Young learners are remarkably resilient." },
+        { id: "v26", cat: "vocab", level: "B2", word: "scrutinize", meaning: "ตรวจสอบอย่างละเอียดถี่ถ้วน", distractor: "กวาดตามองผ่าน ๆ แบบไม่สนใจ", explain: "มักใช้กับสัญญาหรือเอกสาร", example: "Auditors scrutinized every receipt." },
+        { id: "v27", cat: "vocab", level: "B2", word: "spontaneous", meaning: "เกิดขึ้นเองตามธรรมชาติ ไม่ได้วางแผน", distractor: "วางแผนล่วงหน้าอย่างรัดกุม", explain: "ใช้กับปฏิกิริยาหรือทริปสั้น ๆ", example: "They broke into spontaneous applause." },
+        { id: "v28", cat: "vocab", level: "B1", word: "tedious", meaning: "น่าเบื่อ ซ้ำซาก และใช้เวลานาน", distractor: "สนุกสนาน ตื่นเต้นเร้าใจ", explain: "มักใช้กับงานเอกสารหรือการคำนวณ", example: "Data entry can be tedious work." },
+        { id: "v29", cat: "vocab", level: "B2", word: "unanimous", meaning: "เป็นเอกฉันท์ เห็นพ้องต้องกันหมด", distractor: "แตกแยก ถกเถียงกันไม่จบ", explain: "ทุกคนโหวตหรือเห็นด้วยเหมือนกัน", example: "The committee reached a unanimous decision." },
+        { id: "v30", cat: "vocab", level: "B2", word: "vulnerable", meaning: "เปราะบาง เสี่ยงต่อการถูกกระทบกระเทือน", distractor: "แข็งแกร่งต้านทานได้ทุกอย่าง", explain: "มักใช้กับกลุ่มเปราะบางหรือระบบ", example: "Coastal towns are vulnerable to flooding." },
+        { id: "v31", cat: "vocab", level: "B2", word: "adverse", meaning: "ไม่เอื้ออำนวย เป็นผลลบ", distractor: "เอื้ออำนวย เป็นใจอย่างมาก", explain: "มักใช้กับ weather หรือ effects", example: "The flight was delayed due to adverse weather." },
+        { id: "v32", cat: "vocab", level: "B1", word: "allocate", meaning: "จัดสรร แบ่งสรรปันส่วน", distractor: "ยึดรวมไว้คนเดียวทั้งหมด", explain: "ใช้กับงบประมาณ เวลา หรือพื้นที่", example: "We need to allocate more time for review." },
+        { id: "v33", cat: "vocab", level: "B2", word: "bolster", meaning: "พยุง สนับสนุนให้แข็งแกร่งขึ้น", distractor: "ทำให้สั่นคลอนอ่อนแอลง", explain: "คล้าย reinforce หรือ support", example: "Extra practice will bolster your confidence." },
+        { id: "v34", cat: "vocab", level: "B2", word: "candid", meaning: "ตรงไปตรงมา เปิดเผยจริงใจ", distractor: "ปิดบัง อำพรางซ่อนเร้น", explain: "ใช้กับบทสัมภาษณ์หรือคำวิจารณ์", example: "Thank you for your candid feedback." },
+        { id: "v35", cat: "vocab", level: "B1", word: "consensus", meaning: "ฉันทามติ ความเห็นพ้องร่วมกัน", distractor: "ความขัดแย้งรุนแรงระหว่างกลุ่ม", explain: "มักใช้กับ reach/build a consensus", example: "There is a consensus that reading helps." },
+        { id: "v36", cat: "vocab", level: "B2", word: "corroborate", meaning: "ยืนยันสอดคล้องกับหลักฐานอื่น", distractor: "หักล้าง โต้แย้งจนตกไป", explain: "ใช้ในบริบทกฎหมายหรือการวิจัย", example: "CCTV footage corroborated her story." },
+        { id: "v37", cat: "vocab", level: "B2", word: "curtail", meaning: "ตัดทอน จำกัดให้สั้นหรือน้อยลง", distractor: "ขยายวงกว้างออกไปไม่จำกัด", explain: "ใช้กับสิทธิ์ งบ หรือชั่วโมงทำงาน", example: "Funding cuts curtailed the project." },
+        { id: "v38", cat: "vocab", level: "B1", word: "deficient", meaning: "ขาดตกบกพร่อง ไม่เพียงพอ", distractor: "อุดมสมบูรณ์เกินความต้องการ", explain: "มักใช้กับสารอาหารหรือทักษะ", example: "A diet deficient in iron causes fatigue." },
+        { id: "v39", cat: "vocab", level: "B2", word: "discrepancy", meaning: "ความคลาดเคลื่อน ไม่ตรงกัน", distractor: "ความสอดคล้องตรงกันทุกประการ", explain: "มักพบในบัญชีหรือรายงาน", example: "There was a discrepancy in the totals." },
+        { id: "v40", cat: "vocab", level: "B2", word: "elusive", meaning: "จับตัวได้ยาก เข้าใจหรือหาได้ยาก", distractor: "ชัดเจน เข้าถึงได้ง่ายดาย", explain: "ใช้กับคำตอบ แชมป์ หรือความสำเร็จ", example: "A quick cure for the flu remains elusive." },
+        { id: "v41", cat: "vocab", level: "B2", word: "emulate", meaning: "เลียนแบบเพื่อเอาเป็นแบบอย่าง", distractor: "ดูหมิ่น ปฏิเสธไม่เอาเยี่ยงอย่าง", explain: "มักใช้ในแง่บวกกับผู้เชี่ยวชาญ", example: "Junior devs try to emulate her discipline." },
+        { id: "v42", cat: "vocab", level: "B1", word: "enhance", meaning: "ยกระดับ เพิ่มคุณภาพให้ดียิ่งขึ้น", distractor: "ลดทอน ทำให้คุณภาพตกต่ำ", explain: "ใช้กับทักษะ ประสบการณ์ หรือภาพลักษณ์", example: "Visuals enhance a presentation." },
+        { id: "v43", cat: "vocab", level: "B2", word: "exacerbate", meaning: "ทำให้รุนแรงหรือเลวร้ายลง", distractor: "เยียวยา ทำให้หายขาด", explain: "ใช้กับปัญหา วิกฤต หรืออาการ", example: "Ignoring the bug will exacerbate it." },
+        { id: "v44", cat: "vocab", level: "B2", word: "exemplary", meaning: "เป็นแบบอย่างที่ดีเยี่ยม", distractor: "น่าตำหนิ ผิดพลาดซ้ำซาก", explain: "ใช้ชมพฤติกรรมหรือผลงาน", example: "Her attendance record is exemplary." },
+        { id: "v45", cat: "vocab", level: "B1", word: "foster", meaning: "ส่งเสริม บ่มเพาะให้เติบโต", distractor: "กีดกัน ขัดขวางการเติบโต", explain: "ใช้กับความคิดสร้างสรรค์หรือความร่วมมือ", example: "Group work fosters communication skills." },
+        { id: "v46", cat: "vocab", level: "B2", word: "frugal", meaning: "ประหยัด มัธยัสถ์ รู้คุณค่าเงิน", distractor: "ฟุ่มเฟือย ใช้จ่ายสุรุ่ยสุร่าย", explain: "มักมีความหมายบวกเรื่องการวางแผน", example: "A frugal mindset helped them save early." },
+        { id: "v47", cat: "vocab", level: "B2", word: "impartial", meaning: "เป็นกลาง ยุติธรรม ไม่ลำเอียง", distractor: "ลำเอียง เข้าข้างฝ่ายใดฝ่ายหนึ่ง", explain: "ใช้กับกรรมการ ผู้ตัดสิน หรือสื่อ", example: "Referees must remain impartial." },
+        { id: "v48", cat: "vocab", level: "B1", word: "incentive", meaning: "สิ่งจูงใจ แรงกระตุ้น", distractor: "อุปสรรคที่บั่นทอนกำลังใจ", explain: "ใช้กับโบนัส ส่วนลด หรือคะแนน", example: "Tax incentives encourage EV adoption." },
+        { id: "v49", cat: "vocab", level: "B2", word: "lucrative", meaning: "ทำกำไรงาม สร้างรายได้สูง", distractor: "ขาดทุนยับเยิน ไม่คุ้มค่า", explain: "ใช้กับธุรกิจ อาชีพ หรือสัญญา", example: "App design can be a lucrative field." },
+        { id: "v50", cat: "vocab", level: "B2", word: "negligible", meaning: "น้อยมากจนไม่สำคัญ", distractor: "มหาศาล ส่งผลกระทบสูงมาก", explain: "ใช้กับความแตกต่างหรือความเสี่ยง", example: "The price difference is negligible." },
+        { id: "v51", cat: "vocab", level: "B2", word: "novice", meaning: "มือใหม่ ผู้เริ่มต้น", distractor: "ผู้เชี่ยวชาญช่ำชองมานาน", explain: "ตรงข้ามกับ veteran / expert", example: "The guide is friendly to novices." },
+        { id: "v52", cat: "vocab", level: "B1", word: "paramount", meaning: "สำคัญสูงสุด สำคัญเหนือสิ่งอื่นใด", distractor: "รองลงมา ไม่เร่งด่วน", explain: "มักใช้กับ safety หรือ priority", example: "Passenger safety is paramount." },
+        { id: "v53", cat: "vocab", level: "B2", word: "perpetuate", meaning: "ทำให้คงอยู่หรือสืบต่อไป", distractor: "ยุติ ทำลายให้สูญสิ้น", explain: "มักใช้กับความเชื่อหรือวงจรเดิม", example: "Stereotypes perpetuate unfair bias." },
+        { id: "v54", cat: "vocab", level: "B2", word: "prohibit", meaning: "ห้าม สั่งห้ามตามกฎ", distractor: "อนุญาต สนับสนุนให้ทำ", explain: "ใช้กับกฎหมายหรือระเบียบ", example: "Smoking is prohibited indoors." },
+        { id: "v55", cat: "vocab", level: "B2", word: "prolific", meaning: "ผลิตผลงานได้มากและต่อเนื่อง", distractor: "สร้างผลงานได้น้อยมาก", explain: "ใช้กับนักเขียน ศิลปิน หรือนักวิจัย", example: "She is a prolific author of mysteries." },
+        { id: "v56", cat: "vocab", level: "B1", word: "repercussion", meaning: "ผลกระทบตามมา (มักเป็นแง่ลบ)", distractor: "จุดเริ่มต้นของแผนงานใหม่", explain: "คล้าย consequence / ramification", example: "Every policy has repercussions." },
+        { id: "v57", cat: "vocab", level: "B2", word: "substantiate", meaning: "พิสูจน์ยืนยันด้วยข้อเท็จจริง", distractor: "คาดเดาโดยไม่มีหลักฐาน", explain: "ใช้กับข้อกล่าวหาหรือทฤษฎี", example: "Can you substantiate that claim?" },
+        { id: "v58", cat: "vocab", level: "B2", word: "tenacious", meaning: "แน่วแน่ ไม่ยอมแพ้ง่าย ๆ", distractor: "ย่อท้อ ถอดใจตั้งแต่ต้น", explain: "ใช้กับความพยายามหรือความมุ่งมั่น", example: "Tenacious students improve fastest." },
+        { id: "v59", cat: "vocab", level: "B2", word: "ubiquitous", meaning: "มีอยู่ทุกหนทุกแห่ง แพร่หลายมาก", distractor: "มีเฉพาะจุดเดียว หายากมาก", explain: "ใช้กับเทคโนโลยีหรือแบรนด์ดัง", example: "QR codes are now ubiquitous." },
+        { id: "v60", cat: "vocab", level: "B2", word: "warrant", meaning: "สมควรได้รับ หรือเป็นเหตุผลเพียงพอ", distractor: "ไม่คุ้มค่าที่จะพิจารณา", explain: "ใช้ได้ทั้งคำนามและคำกริยา", example: "The issue warrants further study." },
+
+        // IDIOMS (60)
+        { id: "i01", cat: "idiom", level: "B1", word: "bite the bullet", meaning: "กัดฟันยอมรับเรื่องยากหรือเจ็บปวด", distractor: "หลีกเลี่ยงปัญหาโดยไม่เผชิญหน้า", explain: "ตัดสินใจทำสิ่งที่ฝืนใจแต่จำเป็น", example: "I had to bite the bullet and visit the dentist." },
+        { id: "i02", cat: "idiom", level: "B1", word: "under the weather", meaning: "ไม่ค่อยสบายหรือรู้สึกอ่อนเพลีย", distractor: "อารมณ์ดีสุดขีดพร้อมปาร์ตี้", explain: "อาการป่วยเล็กน้อยหรือหมดแรง", example: "I'm feeling a bit under the weather today." },
+        { id: "i03", cat: "idiom", level: "B1", word: "once in a blue moon", meaning: "นาน ๆ ครั้ง แทบไม่ค่อยเกิดขึ้น", distractor: "เกิดขึ้นทุกวันเป็นประจำ", explain: "บอกความถี่ที่น้อยมาก", example: "We eat fast food once in a blue moon." },
+        { id: "i04", cat: "idiom", level: "B2", word: "cost an arm and a leg", meaning: "แพงมาก ราคาสูงลิ่ว", distractor: "ราคาถูกมากหรือแจกฟรี", explain: "ใช้กับของหรือบริการที่ราคาแรง", example: "Renting in the center costs an arm and a leg." },
+        { id: "i05", cat: "idiom", level: "B1", word: "hit the nail on the head", meaning: "พูดถูกจุด ตรงประเด็นเป๊ะ", distractor: "เดาผิดทาง พูดนอกเรื่อง", explain: "วิเคราะห์ปัญหาได้แม่นยำ", example: "You hit the nail on the head with that critique." },
+        { id: "i06", cat: "idiom", level: "B2", word: "cut corners", meaning: "ลดขั้นตอนหรือคุณภาพเพื่อประหยัดเวลา/เงิน", distractor: "ทำตามขั้นตอนอย่างละเอียดทุกจุด", explain: "มักมีความหมายเชิงลบเรื่องมาตรฐาน", example: "Never cut corners on electrical safety." },
+        { id: "i07", cat: "idiom", level: "B1", word: "piece of cake", meaning: "ง่ายมาก สบาย ๆ", distractor: "ยากเย็นแสนเข็ญ เกินกำลัง", explain: "ใช้กับงานหรือข้อสอบที่ทำได้สบาย", example: "After practicing, the quiz was a piece of cake." },
+        { id: "i08", cat: "idiom", level: "B2", word: "spill the beans", meaning: "เผลอแฉความลับหรือบอกก่อนเวลา", distractor: "เก็บความลับไว้อย่างมิดชิด", explain: "ทำความลับรั่วไหล", example: "Who spilled the beans about the surprise party?" },
+        { id: "i09", cat: "idiom", level: "B2", word: "on the fence", meaning: "ลังเล ยังตัดสินใจไม่ได้", distractor: "ฟันธงเลือกข้างชัดเจนแล้ว", explain: "อยู่กึ่งกลางระหว่างสองตัวเลือก", example: "I'm still on the fence about which major to pick." },
+        { id: "i10", cat: "idiom", level: "B1", word: "break the ice", meaning: "ละลายพฤติกรรม ทำให้บรรยากาศผ่อนคลาย", distractor: "ทำให้บรรยากาศตึงเครียดขึ้น", explain: "ใช้ตอนเริ่มคุยกับคนแปลกหน้า", example: "The host told a joke to break the ice." },
+        { id: "i11", cat: "idiom", level: "B2", word: "burn the midnight oil", meaning: "ทำงานหรืออ่านหนังสือดึกดื่น", distractor: "เข้านอนเร็วตั้งแต่หัวค่ำ", explain: "ทุ่มเวลาช่วงกลางคืนเร่งงาน", example: "Students burned the midnight oil before finals." },
+        { id: "i12", cat: "idiom", level: "B2", word: "call it a day", meaning: "พอแค่นี้สำหรับวันนี้ เลิกทำต่อ", distractor: "โหมทำต่อแบบไม่หยุดพัก", explain: "ยุติงานหรือการฝึกซ้อมประจำวัน", example: "It's 9 p.m.—let's call it a day." },
+        { id: "i13", cat: "idiom", level: "B1", word: "get out of hand", meaning: "บานปลาย ควบคุมไม่ได้", distractor: "อยู่ในความควบคุมอย่างสมบูรณ์", explain: "สถานการณ์ลุกลามเกินคาด", example: "The argument quickly got out of hand." },
+        { id: "i14", cat: "idiom", level: "B2", word: "in hot water", meaning: "อยู่ในที่นั่งลำบาก มีเรื่องเดือดร้อน", distractor: "ได้รับรางวัลหรือคำชมเชย", explain: "ทำผิดพลาดจนอาจถูกลงโทษ", example: "He's in hot water for missing the deadline." },
+        { id: "i15", cat: "idiom", level: "B2", word: "take with a grain of salt", meaning: "รับฟังแบบเผื่อใจ อย่าเพิ่งเชื่อทั้งหมด", distractor: "เชื่อตามทุกคำพูดแบบไม่มีข้อสงสัย", explain: "ใช้กับข่าวลือหรือคำกล่าวอ้าง", example: "Take online reviews with a grain of salt." },
+        { id: "i16", cat: "idiom", level: "B2", word: "at the drop of a hat", meaning: "ทันทีทันใด โดยไม่ลังเล", distractor: "ต้องรอหลายเดือนกว่าจะเริ่ม", explain: "พร้อมตอบสนองทันที", example: "She can relocate at the drop of a hat." },
+        { id: "i17", cat: "idiom", level: "B1", word: "under wraps", meaning: "ปิดเป็นความลับ ยังไม่เปิดเผย", distractor: "ประกาศออกสื่อสาธารณะแล้ว", explain: "เก็บงำแผนการไว้ก่อน", example: "Details of the new phone are under wraps." },
+        { id: "i18", cat: "idiom", level: "B2", word: "barking up the wrong tree", meaning: "เข้าใจผิดคนหรือผิดประเด็น", distractor: "ตามหาได้ถูกคนและถูกจุด", explain: "พยายามผิดที่ผิดทาง", example: "If you blame him, you're barking up the wrong tree." },
+        { id: "i19", cat: "idiom", level: "B2", word: "bend over backwards", meaning: "พยายามอย่างสุดตัวเพื่อช่วยเหลือ", distractor: "เพิกเฉย ไม่ยอมช่วยอะไรเลย", explain: "ยอมลำบากเพื่อคนอื่น", example: "The staff bent over backwards to help us." },
+        { id: "i20", cat: "idiom", level: "B1", word: "by and large", meaning: "โดยรวมแล้ว เป็นส่วนใหญ่", distractor: "เฉพาะบางกรณีที่หายากมาก", explain: "สรุปภาพรวมทั้งหมด", example: "By and large, the workshop was useful." },
+        { id: "i21", cat: "idiom", level: "B2", word: "jump on the bandwagon", meaning: "กระโจนตามกระแสที่กำลังฮิต", distractor: "ต่อต้านกระแสหลักอย่างเปิดเผย", explain: "เข้าร่วมเพราะเห็นคนอื่นทำเยอะ", example: "Many brands jumped on the AI bandwagon." },
+        { id: "i22", cat: "idiom", level: "B2", word: "keep tabs on", meaning: "ติดตามสอดส่องความคืบหน้า", distractor: "ปล่อยปละละเลยไม่สนใจเลย", explain: "คอยเช็กสถานะหรือพฤติกรรม", example: "We keep tabs on monthly expenses." },
+        { id: "i23", cat: "idiom", level: "B1", word: "miss the boat", meaning: "พลาดโอกาสสำคัญไปแล้ว", distractor: "คว้าโอกาสได้ทันเวลาพอดี", explain: "มาช้าเกินไปจนหมดสิทธิ์", example: "Applications closed yesterday—you missed the boat." },
+        { id: "i24", cat: "idiom", level: "B2", word: "read between the lines", meaning: "จับนัยแฝง อ่านความหมายที่ไม่ได้พูดตรง ๆ", distractor: "แปลตามตัวอักษรอย่างเดียว", explain: "ตีความเจตนาที่ซ่อนอยู่", example: "Read between the lines of his email." },
+        { id: "i25", cat: "idiom", level: "B2", word: "see eye to eye", meaning: "เห็นพ้องต้องกัน เข้าใจตรงกัน", distractor: "เห็นต่างกันสุดขั้วตลอดเวลา", explain: "มีความคิดเห็นสอดคล้องกัน", example: "We don't always see eye to eye on budget." },
+        { id: "i26", cat: "idiom", level: "B2", word: "steal someone's thunder", meaning: "แย่งซีน ดึงความสนใจไปจากคนอื่น", distractor: "ช่วยผลักดันให้คนอื่นเด่นขึ้น", explain: "ชิงพูดหรือทำเรื่องเด่นตัดหน้า", example: "Don't announce the winner and steal her thunder." },
+        { id: "i27", cat: "idiom", level: "B1", word: "a blessing in disguise", meaning: "เคราะห์ดีในคราบร้าย เรื่องร้ายที่กลายเป็นดี", distractor: "โชคร้ายซ้ำซ้อนที่แก้ไม่ได้", explain: "เหตุการณ์แรกดูแย่แต่ภายหลังเกิดผลดี", example: "Missing that bus was a blessing in disguise." },
+        { id: "i28", cat: "idiom", level: "B2", word: "add insult to injury", meaning: "ซ้ำเติม ทำให้แย่ลงไปอีก", distractor: "ปลอบโยนบรรเทาความเสียใจ", explain: "ทำเรื่องแย่ซ้ำลงบนความเสียหายเดิม", example: "The app crashed, and to add insult to injury, we lost drafts." },
+        { id: "i29", cat: "idiom", level: "B2", word: "back to square one", meaning: "กลับไปเริ่มนับหนึ่งใหม่อีกครั้ง", distractor: "สำเร็จลุล่วงไปได้ด้วยดีแล้ว", explain: "แผนล่มจนต้องเริ่มใหม่", example: "The server wipe put us back to square one." },
+        { id: "i30", cat: "idiom", level: "B1", word: "beat around the bush", meaning: "พูดอ้อมค้อม ไม่ยอมเข้าเรื่อง", distractor: "พูดตรงประเด็นไม่อ้อมค้อม", explain: "หลีกเลี่ยงคำตอบตรง ๆ", example: "Stop beating around the bush and tell me." },
+        { id: "i31", cat: "idiom", level: "B2", word: "best of both worlds", meaning: "ได้ข้อดีทั้งสองด้านพร้อมกัน", distractor: "เสียเปรียบทั้งสองทาง", explain: "รวมจุดเด่นของสองทางเลือก", example: "Hybrid work gives the best of both worlds." },
+        { id: "i32", cat: "idiom", level: "B2", word: "bite off more than you can chew", meaning: "รับงานเกินกำลังตัวเอง", distractor: "รับงานน้อยเกินไปจนว่างจัด", explain: "ประเมินความสามารถสูงเกินไป", example: "Taking four electives was biting off more than I could chew." },
+        { id: "i33", cat: "idiom", level: "B1", word: "down to earth", meaning: "ติดดิน เรียบง่าย เข้าถึงง่าย", distractor: "ถือตัว หยิ่งยโส ไม่คุยกับใคร", explain: "นิสัยสมถะและเป็นกันเอง", example: "Our mentor is very down to earth." },
+        { id: "i34", cat: "idiom", level: "B2", word: "elephants in the room", meaning: "ปัญหาใหญ่ที่ทุกคนรู้แต่ไม่ยอมพูดถึง", distractor: "เรื่องเล็กน้อยที่ไม่มีใครสนใจ", explain: "ประเด็นอ่อนไหวที่ถูกเลี่ยง", example: "Turnover was the elephant in the room." },
+        { id: "i35", cat: "idiom", level: "B2", word: "get the ball rolling", meaning: "เริ่มต้นลงมือทำ ประเดิมงาน", distractor: "ชะลอโครงการให้หยุดชะงัก", explain: "เริ่มขั้นแรกเพื่อขับเคลื่อนต่อ", example: "Let's draft an outline to get the ball rolling." },
+        { id: "i36", cat: "idiom", level: "B2", word: "go the extra mile", meaning: "ทุ่มเทเกินหน้าที่เพื่อให้งานออกมาดี", distractor: "ทำแค่พอผ่านไปวัน ๆ", explain: "พยายามมากกว่าที่ถูกคาดหวัง", example: "She always goes the extra mile for clients." },
+        { id: "i37", cat: "idiom", level: "B1", word: "in the nick of time", meaning: "หวุดหวิิด ทันเวลาพอดีฉิวเฉียด", distractor: "สายเกินไปจนหมดเวลาแล้ว", explain: "รอดตัวในวินาทีสุดท้าย", example: "We submitted the form in the nick of time." },
+        { id: "i38", cat: "idiom", level: "B2", word: "leave no stone unturned", meaning: "ค้นหาทุกวิถีทางอย่างละเอียด", distractor: "ยอมแพ้ตั้งแต่ยังไม่เริ่มค้นหา", explain: "พยายามตรวจสอบทุกความเป็นไปได้", example: "Police left no stone unturned." },
+        { id: "i39", cat: "idiom", level: "B2", word: "let the cat out of the bag", meaning: "เผลอเผยความลับโดยไม่ตั้งใจ", distractor: "ปกปิดความลับได้สำเร็จ", explain: "คล้าย spill the beans", example: "He let the cat out of the bag about the gift." },
+        { id: "i40", cat: "idiom", level: "B1", word: "on cloud nine", meaning: "ปลื้มปริ่ม ดีใจสุด ๆ", distractor: "เศร้าโศกเสียใจอย่างหนัก", explain: "ความสุขล้นใจ", example: "She was on cloud nine after getting accepted." },
+        { id: "i41", cat: "idiom", level: "B2", word: "play it by ear", meaning: "ด้นสด ปรับตามสถานการณ์เฉพาะหน้า", distractor: "ยึดสคริปต์เป๊ะทุกวินาที", explain: "ไม่ฟิกซ์แผนล่วงหน้า", example: "We don't have an itinerary—let's play it by ear." },
+        { id: "i42", cat: "idiom", level: "B2", word: "pull someone's leg", meaning: "อำ เล่นมุกแหย่ให้หลงเชื่อ", distractor: "สาบานยืนยันความจริงจัง", explain: "ล้อเล่นแบบขำ ๆ", example: "Relax, I'm just pulling your leg." },
+        { id: "i43", cat: "idiom", level: "B2", word: "rule of thumb", meaning: "หลักเกณฑ์คร่าว ๆ ที่ใช้ได้จริง", distractor: "สูตรคณิตศาสตร์ที่ตายตัว", explain: "แนวทางปฏิบัติทั่วไป", example: "As a rule of thumb, back up files weekly." },
+        { id: "i44", cat: "idiom", level: "B1", word: "sit tight", meaning: "รออย่างสงบ อย่าเพิ่งขยับไปไหน", distractor: "รีบวิ่งหนีออกจากพื้นที่ทันที", explain: "รอฟังข่าวหรือคำสั่งต่อ", example: "Sit tight while I check the schedule." },
+        { id: "i45", cat: "idiom", level: "B2", word: "speak volumes", meaning: "สื่อความหมายชัดเจนมากโดยไม่ต้องพูด", distractor: "คลุมเครือจนตีความไม่ได้", explain: "พฤติกรรมหรือตัวเลขบอกชัด", example: "His silence spoke volumes." },
+        { id: "i46", cat: "idiom", level: "B2", word: "through thick and thin", meaning: "ร่วมทุกข์ร่วมสุข ไม่ทิ้งกัน", distractor: "ทิ้งกันทันทีเมื่อเจอปัญหา", explain: "ภักดีในทุกสถานการณ์", example: "True friends stick together through thick and thin." },
+        { id: "i47", cat: "idiom", level: "B2", word: "up in the air", meaning: "ยังไม่แน่นอน ยังไม่สรุป", distractor: "ยืนยันกำหนดการเรียบร้อยแล้ว", explain: "แผนยังลอยอยู่", example: "Our holiday dates are still up in the air." },
+        { id: "i48", cat: "idiom", level: "B1", word: "wrap one's head around", meaning: "ทำความเข้าใจเรื่องยาก ๆ ให้กระจ่าง", distractor: "ลืมเลือนจนจำอะไรไม่ได้", explain: "ใช้เวลานึกเพื่อให้เข้าใจ", example: "It took me a while to wrap my head around it." },
+        { id: "i49", cat: "idiom", level: "B2", word: "零 in the dark", meaning: "ไม่รู้อีโหน่อีเหน่ ขาดข้อมูล", distractor: "รู้ข้อมูลวงในครบถ้วนทุกอย่าง", explain: "ถูกกันออกจากข้อมูล", example: "Keep me in the loop so I'm not in the dark." },
+        { id: "i50", cat: "idiom", level: "B2", word: "call a spade a spade", meaning: "พูดตรง ๆ ตามความจริงไม่ถนอมคำ", distractor: "ประจบสอพลอพูดเอาใจ", explain: "วิจารณ์ตามเนื้อผ้า", example: "Let's call a spade a spade: the draft needs work." },
+        { id: "i51", cat: "idiom", level: "B2", word: "cut to the chase", meaning: "เข้าเรื่องสำคัญทันที", distractor: "เกริ่นนำยาวเหยียดก่อนเข้าเรื่อง", explain: "ข้ามส่วนเกริ่นไปเลย", example: "Let's cut to the chase and review costs." },
+        { id: "i52", cat: "idiom", level: "B1", word: "fit like a glove", meaning: "พอดีเป๊ะ เหมาะเจาะลงตัว", distractor: "หลวมโคร่งหรือคับติ้วจนใส่ไม่ได้", explain: "ใช้กับเสื้อผ้าหรือบทบาทงาน", example: "The new role fits her like a glove." },
+        { id: "i53", cat: "idiom", level: "B2", word: "get cold feet", meaning: "เกิดปอดแหก ถอยในนาทีสุดท้าย", distractor: "ฮึกเหิมกล้าหาญยิ่งขึ้น", explain: "เปลี่ยนใจเพราะกลัวหรือประหม่า", example: "He got cold feet before the speech." },
+        { id: "i54", cat: "idiom", level: "B2", word: "hang in there", meaning: "อดทนไว้ สู้ต่อไป", distractor: "ยอมแพ้และถอนตัวทันที", explain: "คำให้กำลังใจช่วงยากลำบาก", example: "Exam week is almost over—hang in there!" },
+        { id: "i55", cat: "idiom", level: "B2", word: "in the same boat", meaning: "เผชิญชะตากรรมหรือสถานการณ์เดียวกัน", distractor: "ได้เปรียบคนอื่นอยู่ฝ่ายเดียว", explain: "ร่วมหัวจมท้ายในเรื่องเดียวกัน", example: "We're all in the same boat with this deadline." },
+        { id: "i56", cat: "idiom", level: "B1", word: "make ends meet", meaning: "หาเงินให้พอใช้จ่ายในแต่ละเดือน", distractor: "ร่ำรวยมหาศาลจนใช้ไม่หมด", explain: "ประคับประคองการเงิน", example: "Part-time jobs help students make ends meet." },
+        { id: "i57", cat: "idiom", level: "B2", word: "off the cuff", meaning: "พูดหรือทำโดยไม่ได้เตรียมตัวล่วงหน้า", distractor: "ซ้อมบทมาอย่างดีหลายสัปดาห์", explain: "คล้าย improvise", example: "She gave an off-the-cuff answer." },
+        { id: "i58", cat: "idiom", level: "B2", word: "on the ball", meaning: "ตื่นตัว รู้ทัน ทำงานไว", distractor: "เชื่องช้า เหม่อลอย พลาดง่าย", explain: "คำชมคนที่รับมือเก่ง", example: "Our project manager is really on the ball." },
+        { id: "i59", cat: "idiom", level: "B2", word: "out of the blue", meaning: "แบบไม่ทันตั้งตัว กะทันหัน", distractor: "คาดการณ์ไว้ล่วงหน้าหลายเดือน", explain: "เกิดขึ้นโดยไม่มีสัญญาณ", example: "The job offer came out of the blue." },
+        { id: "i60", cat: "idiom", level: "B2", word: "put all eggs in one basket", meaning: "ทุ่มทุกอย่างไว้ที่ทางเลือกเดียว", distractor: "กระจายความเสี่ยงไปหลายทาง", explain: "เสี่ยงสูงหากทางนั้นล้มเหลว", example: "Don't put all your eggs in one basket." },
+
+        // PHRASAL VERBS (60)
+        { id: "p01", cat: "phrasal", level: "B1", word: "call off", meaning: "ยกเลิกนัดหรือกิจกรรม", distractor: "เลื่อนให้เร็วขึ้นหรือจัดซ้ำ", explain: "มักใช้กับประชุม งาน หรือทริป", example: "They called off the match due to fog." },
+        { id: "p02", cat: "phrasal", level: "B1", word: "figure out", meaning: "คิดหาคำตอบหรือเข้าใจได้ในที่สุด", distractor: "ยอมแพ้และเลิกสงสัยทันที", explain: "แก้โจทย์หรือจับต้นชนปลายได้", example: "It took me ten minutes to figure out the bug." },
+        { id: "p03", cat: "phrasal", level: "B2", word: "bring about", meaning: "ทำให้เกิดการเปลี่ยนแปลงหรือผลลัพธ์", distractor: "ยับยั้งไม่ให้เกิดผลใด ๆ", explain: "มักใช้กับนโยบายหรือนวัตกรรม", example: "New apps brought about major shifts." },
+        { id: "p04", cat: "phrasal", level: "B1", word: "put up with", meaning: "อดทนอดกลั้นกับสิ่งที่น่ารำคาญ", distractor: "ประท้วงต่อต้านอย่างเปิดเผย", explain: "ทนรับพฤติกรรมหรือเสียงรบกวน", example: "I can't put up with constant noise." },
+        { id: "p05", cat: "phrasal", level: "B2", word: "account for", meaning: "คิดเป็นสัดส่วน หรืออธิบายสาเหตุ", distractor: "ละเลยไม่นำมาคำนวณ", explain: "ใช้ได้ทั้งสถิติและคำชี้แจง", example: "Exports account for half of their revenue." },
+        { id: "p06", cat: "phrasal", level: "B1", word: "run out of", meaning: "ใช้จนหมด เหลือไม่พอ", distractor: "กักตุนเพิ่มจนล้นสต็อก", explain: "ใช้กับเวลา แบตเตอรี่ หรือเงิน", example: "We ran out of time before the last slide." },
+        { id: "p07", cat: "phrasal", level: "B2", word: "phase out", meaning: "ค่อย ๆ ยกเลิกหรือถอดออกทีละขั้น", distractor: "เปิดตัววางขายครั้งแรก", explain: "ค่อย ๆ ลดการใช้งานจนหมด", example: "The company is phasing out plastic bags." },
+        { id: "p08", cat: "phrasal", level: "B1", word: "look forward to", meaning: "ตั้งตารอคอยด้วยความยินดี", distractor: "หวาดกลัวไม่อยากให้ถึงวันนั้น", explain: "ตามด้วยคำนามหรือ V-ing", example: "I look forward to meeting you." },
+        { id: "p09", cat: "phrasal", level: "B2", word: "brush up on", meaning: "ปัดฝุ่นทบทวนความรู้หรือทักษะ", distractor: "ลืมเลือนจนเริ่มต้นใหม่หมด", explain: "ทบทวนก่อนสอบหรือสัมภาษณ์", example: "Brush up on idioms before TGAT1." },
+        { id: "p10", cat: "phrasal", level: "B2", word: "follow through", meaning: "ทำตามแผนหรือคำมั่นจนสำเร็จ", distractor: "ค้างคาไว้กลางคันแล้วทิ้งไป", explain: "ไม่ทิ้งงานกลางทาง", example: "Good leaders always follow through." },
+        { id: "p11", cat: "phrasal", level: "B1", word: "turn down", meaning: "ปฏิเสธคำขอ/ข้อเสนอ หรือลดเสียง", distractor: "ตอบรับอย่างยินดี หรือเร่งเสียง", explain: "ขึ้นกับบริบทของประโยค", example: "She turned down the internship offer." },
+        { id: "p12", cat: "phrasal", level: "B2", word: "rule out", meaning: "ตัดทิ้ง ปัดตกความเป็นไปได้", distractor: "ยืนยันว่าต้องเกิดขึ้นแน่นอน", explain: "ใช้ในการวินิจฉัยหรือสืบสวน", example: "Doctors ruled out a fracture." },
+        { id: "p13", cat: "phrasal", level: "B1", word: "catch up on", meaning: "ตามเก็บงานหรือข่าวสารที่ตกหล่น", distractor: "ทิ้งห่างออกไปเรื่อย ๆ", explain: "ตามให้ทันเพื่อนหรือตาราง", example: "I need to catch up on lecture notes." },
+        { id: "p14", cat: "phrasal", level: "B2", word: "come across", meaning: "บังเอิญเจอ หรือสร้างความประทับใจแบบหนึ่ง", distractor: "จงใจซ่อนเร้นไม่ให้ใครเห็น", explain: "ใช้ได้ทั้งสิ่งของและบุคลิก", example: "I came across a great vocabulary list." },
+        { id: "p15", cat: "phrasal", level: "B2", word: "carry out", meaning: "ดำเนินการ ปฏิบัติตามแผน/การทดลอง", distractor: "ล้มเลิกโครงการก่อนเริ่มต้น", explain: "ใช้ในบริบทวิจัยหรือองค์กร", example: "Scientists carried out three trials." },
+        { id: "p16", cat: "phrasal", level: "B1", word: "give in", meaning: "ยอมจำนน ยอมตาม", distractor: "ยืนกรานไม่ยอมอ่อนข้อเลย", explain: "ยอมรับเงื่อนไขหลังถูกตื๊อ", example: "He finally gave in and bought the game." },
+        { id: "p17", cat: "phrasal", level: "B2", word: "point out", meaning: "ชี้ให้เห็น ตั้งข้อสังเกต", distractor: "ปกปิดไม่ยอมเอ่ยถึง", explain: "ดึงความสนใจไปยังจุดสำคัญ", example: "She pointed out a typo in the slide." },
+        { id: "p18", cat: "phrasal", level: "B2", word: "set back", meaning: "ทำให้ล่าช้า ถ่วงความก้าวหน้า", distractor: "เร่งให้เสร็จก่อนกำหนด", explain: "ใช้เป็นกริยาหรือคำนาม setback", example: "Supply delays set back the launch." },
+        { id: "p19", cat: "phrasal", level: "B1", word: "sort out", meaning: "จัดการสะสาง แก้ไขปัญหาให้เรียบร้อย", distractor: "ทำให้ยุ่งเหยิงสับสนยิ่งขึ้น", explain: "จัดระเบียบหรือเคลียร์เรื่องค้างคา", example: "We'll sort out the tickets tomorrow." },
+        { id: "p20", cat: "phrasal", level: "B2", word: "step down", meaning: "ลาออกจากตำแหน่ง", distractor: "รับตำแหน่งสูงสุดใหม่อย่างเป็นทางการ", explain: "ลงจากตำแหน่งผู้บริหาร", example: "The CEO stepped down after six years." },
+        { id: "p21", cat: "phrasal", level: "B2", word: "back up", meaning: "สำรองข้อมูล หรือสนับสนุน", distractor: "ลบข้อมูลทิ้งถาวร", explain: "ใช้ได้ทั้งไอทีและการช่วยยืนยัน", example: "Back up your slides to the cloud." },
+        { id: "p22", cat: "phrasal", level: "B1", word: "break down", meaning: "เสีย/พัง หรือแจกแจงรายละเอียด", distractor: "ประกอบรวมกันจนเสร็จสมบูรณ์", explain: "ดูบริบทของประโยคเป็นหลัก", example: "Let's break down the costs by category." },
+        { id: "p23", cat: "phrasal", level: "B2", word: "chip in", meaning: "ช่วยออกเงินหรือช่วยลงแรงคนละไม้ละมือ", distractor: "ถอนตัวไม่ร่วมสมทบทุน", explain: "ช่วยกันคนละนิดละหน่อย", example: "Everyone chipped in for the gift." },
+        { id: "p24", cat: "phrasal", level: "B2", word: "clamp down on", meaning: "ปราบปรามหรือเข้มงวดกวดขัน", distractor: "ผ่อนปรนปล่อยผ่านตามสบาย", explain: "ใช้กับกฎหมายหรือการโกงสอบ", example: "Authorities clamped down on fraud." },
+        { id: "p25", cat: "phrasal", level: "B1", word: "count on", meaning: "พึ่งพา ฝากความหวังไว้ได้", distractor: "ไม่น่าไว้ใจ พึ่งพาไม่ได้เลย", explain: "คล้าย rely on", example: "You can count on me to proofread." },
+        { id: "p26", cat: "phrasal", level: "B2", word: "draw up", meaning: "ร่างเอกสาร สัญญา หรือแผน", distractor: "ฉีกทำลายเอกสารทิ้ง", explain: "จัดทำฉบับร่างอย่างเป็นทางการ", example: "Lawyers drew up a new agreement." },
+        { id: "p27", cat: "phrasal", level: "B2", word: "fall behind", meaning: "ล้าหลัง ตามคนอื่นไม่ทัน", distractor: "แซงหน้าขึ้นเป็นอันดับหนึ่ง", explain: "ใช้กับการเรียนหรือตารางงาน", example: "Don't fall behind on weekly quizzes." },
+        { id: "p28", cat: "phrasal", level: "B1", word: "get across", meaning: "สื่อสารให้เข้าใจได้ชัดเจน", distractor: "พูดวกวนจนไม่มีใครเข้าใจ", explain: "ถ่ายทอดสารได้ตรงเป้า", example: "Use charts to get your point across." },
+        { id: "p29", cat: "phrasal", level: "B2", word: "hold off", meaning: "ชะลอ รอไว้ก่อน", distractor: "เร่งลงมือทันทีโดยไม่รอ", explain: "เลื่อนการตัดสินใจออกไปชั่วคราว", example: "Let's hold off on buying until sales start." },
+        { id: "p30", cat: "phrasal", level: "B2", word: "look into", meaning: "ตรวจสอบ สืบสวน ค้นคว้า", distractor: "เมินเฉยไม่ยอมสืบหาสาเหตุ", explain: "ใช้กับข้อร้องเรียนหรือปัญหา", example: "Support is looking into the error." },
+        { id: "p31", cat: "phrasal", level: "B2", word: "make up for", meaning: "ชดเชย แก้ตัวสำหรับสิ่งที่ขาดไป", distractor: "ทำผิดซ้ำโดยไม่รับผิดชอบ", explain: "ชดเชยเวลาหรือความผิดพลาด", example: "Extra credit can't make up for cheating." },
+        { id: "p32", cat: "phrasal", level: "B1", word: "pass up", meaning: "ปล่อยโอกาสให้หลุดมือไป", distractor: "คว้าโอกาสไว้แน่นไม่ปล่อย", explain: "ปฏิเสธข้อเสนอที่ดี", example: "Don't pass up a scholarship interview." },
+        { id: "p33", cat: "phrasal", level: "B2", word: "pay off", meaning: "คุ้มค่า ออกดอกออกผล หรือใช้หนี้หมด", distractor: "สูญเปล่า ไม่เกิดประโยชน์ใด ๆ", explain: "ความพยายามเห็นผล", example: "Consistent practice finally paid off." },
+        { id: "p34", cat: "phrasal", level: "B2", word: "pull off", meaning: "ทำสำเร็จได้อย่างน่าทึ่ง", distractor: "ล้มเหลวไม่เป็นท่า", explain: "ทำภารกิจยากให้ลุล่วง", example: "They pulled off the event in two days." },
+        { id: "p35", cat: "phrasal", level: "B1", word: "put off", meaning: "เลื่อนออกไป ผัดผ่อน", distractor: "เร่งทำให้เสร็จก่อนกำหนด", explain: "คล้าย postpone", example: "Stop putting off your revision." },
+        { id: "p36", cat: "phrasal", level: "B2", word: "scale back", meaning: "ลดขนาดหรือขอบเขตลง", distractor: "ขยายสาขาให้ใหญ่ขึ้นอีก", explain: "ปรับลดเพื่อคุมงบ", example: "We scaled back the ad budget." },
+        { id: "p37", cat: "phrasal", level: "B2", word: "single out", meaning: "เจาะจงเลือกออกมาเป็นพิเศษ", distractor: "เหมารวมทั้งหมดโดยไม่แยกแยะ", explain: "ชี้เฉพาะคนหรือกรณี", example: "The judge singled out her essay." },
+        { id: "p38", cat: "phrasal", level: "B1", word: "stand out", meaning: "โดดเด่น สะดุดตา", distractor: "กลมกลืนจนไม่เป็นที่สังเกต", explain: "มีจุดแข็งชัดเจน", example: "Clear examples make a resume stand out." },
+        { id: "p39", cat: "phrasal", level: "B2", word: "take over", meaning: "เข้ามารับช่วงต่อ หรือเทคโอเวอร์", distractor: "สละสิทธิ์ไม่รับช่วงต่อ", explain: "รับหน้าที่แทนคนก่อนหน้า", example: "Who takes over the project next month?" },
+        { id: "p40", cat: "phrasal", level: "B2", word: "wear off", meaning: "ค่อย ๆ จางหายหรือหมดฤทธิ์", distractor: "ทวีความรุนแรงขึ้นเรื่อย ๆ", explain: "ใช้กับยา ความเหนื่อย หรือความตื่นเต้น", example: "The caffeine wore off by evening." },
+        { id: "p41", cat: "phrasal", level: "B2", word: "wipe out", meaning: "กวาดล้าง ทำลายจนหมดสิ้น", distractor: "ฟื้นฟูให้กลับมาสมบูรณ์", explain: "ใช้กับวิกฤตหรือเงินเก็บ", example: "A sudden crash wiped out their savings." },
+        { id: "p42", cat: "phrasal", level: "B1", word: "bring up", meaning: "หยิบยกประเด็นขึ้นมาพูด หรือเลี้ยงดู", distractor: "หลีกเลี่ยงไม่ยอมพูดถึงเลย", explain: "ดูบริบทของประโยค", example: "She brought up a valid concern." },
+        { id: "p43", cat: "phrasal", level: "B2", word: "come up with", meaning: "คิดออก เสนอไอเดียหรือทางแก้", distractor: "ลอกเลียนแบบโดยไม่คิดเอง", explain: "ใช้กับแผนหรือคำตอบ", example: "Can you come up with a catchy slogan?" },
+        { id: "p44", cat: "phrasal", level: "B2", word: "cut back on", meaning: "ลดปริมาณการใช้จ่ายหรือบริโภค", distractor: "เพิ่มปริมาณให้สูงขึ้นอีก", explain: "ลดแบบค่อยเป็นค่อยไป", example: "Cut back on sugary drinks." },
+        { id: "p45", cat: "phrasal", level: "B1", word: "drop by", meaning: "แวะมาหาแบบไม่เป็นทางการ", distractor: "เดินทางย้ายออกถาวร", explain: "แวะแป๊บเดียว", example: "Feel free to drop by after class." },
+        { id: "p46", cat: "phrasal", level: "B2", word: "get away with", meaning: "รอดตัวจากการถูกลงโทษ", distractor: "ถูกจับได้และรับโทษเต็ม ๆ", explain: "ทำผิดแล้วไม่โดนลงโทษ", example: "Nobody gets away with plagiarism." },
+        { id: "p47", cat: "phrasal", level: "B2", word: "go along with", meaning: "เห็นด้วย คล้อยตาม", distractor: "คัดค้านหัวชนฝา", explain: "ยอมรับข้อเสนอของคนอื่น", example: "I'll go along with your plan." },
+        { id: "p48", cat: "phrasal", level: "B1", word: "hand in", meaning: "ส่งงาน เอกสาร หรือใบลา", distractor: "เก็บไว้กับตัวไม่ยอมส่ง", explain: "ยื่นให้ผู้ตรวจหรือหัวหน้า", example: "Hand in the report by Friday." },
+        { id: "p49", cat: "phrasal", level: "B2", word: "iron out", meaning: "แก้ไขข้อขัดแย้งหรือรายละเอียดให้ลงตัว", distractor: "ก่อชนวนให้ทะเลาะกันเพิ่ม", explain: "เคลียร์จุดติดขัด", example: "We need to iron out the schedule." },
+        { id: "p50", cat: "phrasal", level: "B2", word: "live up to", meaning: "ทำได้ตามมาตรฐานหรือความคาดหวัง", distractor: "ต่ำกว่ามาตรฐานจนน่าผิดหวัง", explain: "ตรงตามที่คาดไว้", example: "The movie lived up to the hype." },
+        { id: "p51", cat: "phrasal", level: "B2", word: "map out", meaning: "วางแผนหรือกำหนดขั้นตอนอย่างเป็นระบบ", distractor: "ปล่อยไปตามยถากรรมไม่มีแผน", explain: "วางโครงสร้างล่วงหน้า", example: "Let's map out our study timeline." },
+        { id: "p52", cat: "phrasal", level: "B1", word: "opt out", meaning: "ขอถอนตัว ไม่เข้าร่วม", distractor: "สมัครเข้าร่วมโดยอัตโนมัติ", explain: "เลือกไม่รับบริการหรือกิจกรรม", example: "Users can opt out of notifications." },
+        { id: "p53", cat: "phrasal", level: "B2", word: "phase in", meaning: "ทยอยนำมาใช้ทีละขั้น", distractor: "รื้อถอนออกทั้งหมดทันที", explain: "ตรงข้ามกับ phase out", example: "New rules will be phased in gradually." },
+        { id: "p54", cat: "phrasal", level: "B2", word: "put forward", meaning: "เสนอแนวคิด ทฤษฎี หรือข้อเสนอ", distractor: "ปัดตกข้อเสนอโดยไม่รับฟัง", explain: "ใช้ในที่ประชุมหรือบทความวิชาการ", example: "She put forward a bold hypothesis." },
+        { id: "p55", cat: "phrasal", level: "B2", word: "spell out", meaning: "อธิบายอย่างละเอียดชัดเจนทุกขั้นตอน", distractor: "บอกใบ้แบบคลุมเครือไม่ชัดเจน", explain: "แจกแจงให้เข้าใจง่าย", example: "Spell out the rules before starting." },
+        { id: "p56", cat: "phrasal", level: "B1", word: "take up", meaning: "เริ่มหัดทำสิ่งใหม่ หรือใช้พื้นที่/เวลา", distractor: "เลิกทำสิ่งที่เคยทำมานาน", explain: "ดูบริบทของประโยค", example: "He took up photography last year." },
+        { id: "p57", cat: "phrasal", level: "B2", word: "talk into", meaning: "หว่านล้อม ชักชวนจนยอมทำ", distractor: "ห้ามปรามจนเปลี่ยนใจไม่ทำ", explain: "โน้มน้าวสำเร็จ", example: "They talked me into joining the club." },
+        { id: "p58", cat: "phrasal", level: "B2", word: "track down", meaning: "ตามหาจนพบตัวหรือแหล่งที่มา", distractor: "ทำสูญหายไปอย่างไร้ร่องรอย", explain: "สืบหาจนเจอ", example: "Librarians tracked down the old journal." },
+        { id: "p59", cat: "phrasal", level: "B2", word: "turn out", meaning: "ลงเอย ปรากฏผลลัพธ์", distractor: "ถูกยกเลิกกลางคัน", explain: "ผลลัพธ์ที่ออกมาจริง", example: "The exam turned out fairer than expected." },
+        { id: "p60", cat: "phrasal", level: "B1", word: "wind up", meaning: "จบลงที่สภาพใดสภาพหนึ่ง หรือปิดท้าย", distractor: "เปิดฉากเริ่มต้นอย่างยิ่งใหญ่", explain: "ลงเอยหรือสรุปปิดท้าย", example: "Let's wind up the meeting with action items." }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. SAFE STORAGE & WEB AUDIO SFX
+      // -----------------------------------------------------------------------
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function loadSeenIds() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      let seenIds = loadSeenIds();
+
+      function saveSeenIds() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(seenIds)));
+        } catch (_) {}
+      }
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const t0 = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        } catch (_) {}
+      }
+
+      function playCorrectSound(streak) {
+        const pitch = Math.min(1.35, 1 + (streak - 1) * 0.04);
+        playTone(523.25 * pitch, 0.11, "triangle", 0.08, 0);
+        playTone(659.25 * pitch, 0.16, "triangle", 0.08, 0.08);
+      }
+
+      function playWrongSound() {
+        playTone(250, 0.14, "sawtooth", 0.065, 0);
+        playTone(165, 0.22, "sawtooth", 0.055, 0.1);
+      }
+
+      function playBooJeerSound() {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const voices = [
+              { f0: 330, f1: 185, delay: 0.0, dur: 0.85, gain: 0.085 },
+              { f0: 392, f1: 220, delay: 0.05, dur: 0.9, gain: 0.065 },
+              { f0: 277, f1: 155, delay: 0.12, dur: 0.8, gain: 0.06 }
+            ];
+            voices.forEach(v => {
+              const osc = ctx.createOscillator();
+              const filter = ctx.createBiquadFilter();
+              const gain = ctx.createGain();
+              osc.type = "sawtooth";
+              osc.frequency.setValueAtTime(v.f0, now + v.delay);
+              osc.frequency.exponentialRampToValueAtTime(v.f1, now + v.delay + v.dur);
+
+              filter.type = "lowpass";
+              filter.frequency.setValueAtTime(920, now + v.delay);
+              filter.frequency.exponentialRampToValueAtTime(340, now + v.delay + v.dur);
+
+              gain.gain.setValueAtTime(0.0001, now + v.delay);
+              gain.gain.linearRampToValueAtTime(v.gain, now + v.delay + 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + v.delay + v.dur);
+
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + v.delay);
+              osc.stop(now + v.delay + v.dur + 0.03);
+            });
+          } catch (_) {}
+        }
+        try {
+          if (typeof window.speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined") {
+            const utter = new SpeechSynthesisUtterance("สวัสดี dek 71");
+            utter.lang = "th-TH";
+            utter.rate = 0.95;
+            utter.volume = 0.7;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (_) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. DECK & GAME STATE
+      // -----------------------------------------------------------------------
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function poolForMode(mode) {
+        if (mode === "vocab") return WORD_BANK.filter(x => x.cat === "vocab");
+        if (mode === "idiom") return WORD_BANK.filter(x => x.cat === "idiom");
+        if (mode === "phrasal") return WORD_BANK.filter(x => x.cat === "phrasal");
+        return WORD_BANK.slice();
+      }
+
+      function buildDeck(mode, avoidId) {
+        const pool = poolForMode(mode);
+        const unseen = pool.filter(x => !seenIds.has(x.id));
+        const base = unseen.length >= 12 ? unseen : pool;
+        const deck = shuffle(base);
+        if (avoidId && deck.length > 1 && deck[0].id === avoidId) {
+          [deck[0], deck[1]] = [deck[1], deck[0]];
+        }
+        return deck;
+      }
+
+      const state = {
+        screen: "home",
+        mode: "unlimited",
+        streak: 0,
+        wrongStreak: 0,
+        bestRunStreak: 0,
+        seatToastShown: false,
+        answered: 0,
+        correct: 0,
+        lives: 3,
+        timeLeft: 60,
+        timerId: null,
+        deck: [],
+        deckPos: 0,
+        currentItem: null,
+        currentChoices: null,
+        isAnswering: false,
+        isModalOpen: false,
+        ended: false,
+        history: [],
+        reviewFilter: "all"
+      };
+
+      const $ = id => document.getElementById(id);
+      let seatToastTimer = null;
+
+      function clearSeatToast() {
+        if (seatToastTimer) {
+          clearTimeout(seatToastTimer);
+          seatToastTimer = null;
+        }
+        const toast = $("seatToast");
+        if (toast) {
+          toast.classList.add("hidden");
+          toast.style.animation = "none";
+        }
+      }
+
+      function showSeatToast() {
+        const toast = $("seatToast");
+        if (!toast) return;
+        if (seatToastTimer) clearTimeout(seatToastTimer);
+        toast.textContent = "🎉 ยินดีด้วยคุณมีที่เรียนแล้ว";
+        toast.classList.remove("hidden");
+        toast.style.animation = "none";
+        void toast.offsetWidth;
+        toast.style.animation = "seatFloatFade 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+        seatToastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          seatToastTimer = null;
+        }, 3450);
+      }
+
+      function clearTimer() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function showScreen(name) {
+        state.screen = name;
+        $("homeScreen").classList.toggle("hidden", name !== "home");
+        $("gameScreen").classList.toggle("hidden", name !== "game");
+        $("summaryScreen").classList.toggle("hidden", name !== "summary");
+        if (name === "home") updateSeenProgress();
+      }
+
+      function updateSeenProgress() {
+        const count = Math.min(seenIds.size, WORD_BANK.length);
+        $("seenProgressText").textContent = `${count} / ${WORD_BANK.length}`;
+      }
+
+      function openDek71Overlay() {
+        state.isModalOpen = true;
+        $("dek71Count").textContent = String(state.wrongStreak);
+        $("dek71Overlay").classList.remove("hidden");
+        playBooJeerSound();
+      }
+
+      function closeDek71Overlay() {
+        state.isModalOpen = false;
+        $("dek71Overlay").classList.add("hidden");
+      }
+
+      function triggerPopup(text, isGood) {
+        const popup = $("streakPopup");
+        popup.textContent = text;
+        popup.style.background = isGood ? "#fef08a" : "#dc2626";
+        popup.style.color = isGood ? "#7f1d1d" : "#fef08a";
+        popup.style.border = isGood ? "2px solid #a16207" : "2px solid #7f1d1d";
+        popup.classList.remove("hidden");
+        popup.style.animation = "none";
+        void popup.offsetWidth;
+        popup.style.animation = "floatUp 0.9s ease-out forwards";
+      }
+
+      function modeLabel(mode) {
+        const map = {
+          unlimited: "UNLIMITED ∞",
+          mixed: "MIXED",
+          vocab: "VOCAB B1–B2",
+          idiom: "IDIOMS",
+          phrasal: "PHRASAL VERBS",
+          timed: "TIMED 60s",
+          survival: "SURVIVAL ❤️"
+        };
+        return map[mode] || "MIXED";
+      }
+
+      function catLabel(cat) {
+        if (cat === "idiom") return "IDIOM";
+        if (cat === "phrasal") return "PHRASAL VERB";
+        return "VOCAB";
+      }
+
+      function updateHud() {
+        $("modeBadge").textContent = modeLabel(state.mode);
+        const target = ["mixed", "vocab", "idiom", "phrasal"].includes(state.mode) ? " / 15" : "";
+        $("progressBadge").textContent = `ข้อที่ ${state.answered + 1}${target}`;
+        $("hudStreak").textContent = `🥩 ${state.streak}`;
+        $("hudBestRunStreak").textContent = `🥩 ${state.bestRunStreak}`;
+
+        const isUnlimited = state.mode === "unlimited";
+        $("endRunImmediateBtn").classList.toggle("hidden", !isUnlimited);
+        $("endRunBtn").classList.toggle("hidden", isUnlimited);
+
+        const isTimed = state.mode === "timed";
+        $("timerBadge").classList.toggle("hidden", !isTimed);
+        if (isTimed) $("timerBadge").textContent = `⏱️ ${state.timeLeft}s`;
+
+        const isSurvival = state.mode === "survival";
+        $("livesBadge").classList.toggle("hidden", !isSurvival);
+        if (isSurvival) $("livesBadge").textContent = "❤️".repeat(Math.max(0, state.lives)) || "💔";
+      }
+
+      function nextQuestion() {
+        if (state.ended) return;
+        closeDek71Overlay();
+
+        const fixedModes = ["mixed", "vocab", "idiom", "phrasal"];
+        if (fixedModes.includes(state.mode) && state.answered >= 15) {
+          finishGame();
+          return;
+        }
+
+        if (state.deckPos >= state.deck.length) {
+          const prevId = state.currentItem ? state.currentItem.id : null;
+          state.deck = buildDeck(state.mode, prevId);
+          state.deckPos = 0;
+        }
+
+        const item = state.deck[state.deckPos++];
+        state.currentItem = item;
+        seenIds.add(item.id);
+        saveSeenIds();
+
+        const correctFirst = Math.random() < 0.5;
+        state.currentChoices = {
+          A: correctFirst ? item.meaning : item.distractor,
+          B: correctFirst ? item.distractor : item.meaning,
+          correctSlot: correctFirst ? "A" : "B"
+        };
+
+        state.isAnswering = false;
+        $("itemCategoryTag").textContent = catLabel(item.cat);
+        $("itemLevelTag").textContent = item.level;
+        $("questionWord").textContent = item.word;
+        $("choiceAText").textContent = state.currentChoices.A;
+        $("choiceBText").textContent = state.currentChoices.B;
+
+        $("choiceA").disabled = false;
+        $("choiceB").disabled = false;
+        $("choiceA").className = "choice-btn";
+        $("choiceB").className = "choice-btn";
+
+        $("feedbackBox").classList.add("hidden");
+        $("nextRow").classList.add("hidden");
+        updateHud();
+      }
+
+      function answerChoice(slot) {
+        if (state.ended || state.isModalOpen || state.isAnswering || !state.currentChoices) return;
+        state.isAnswering = true;
+
+        const item = state.currentItem;
+        const pickedMeaning = state.currentChoices[slot];
+        const isCorrect = slot === state.currentChoices.correctSlot;
+
+        $("choiceA").disabled = true;
+        $("choiceB").disabled = true;
+
+        const correctSlot = state.currentChoices.correctSlot;
+        $(correctSlot === "A" ? "choiceA" : "choiceB").classList.add("choice-correct");
+        if (!isCorrect) {
+          $(slot === "A" ? "choiceA" : "choiceB").classList.add("choice-wrong");
+        }
+
+        state.answered += 1;
+        const box = $("feedbackBox");
+        box.classList.remove("hidden");
+
+        if (isCorrect) {
+          state.correct += 1;
+          state.streak += 1;
+          state.wrongStreak = 0;
+          if (state.streak > state.bestRunStreak) state.bestRunStreak = state.streak;
+          playCorrectSound(state.streak);
+          triggerPopup(`🥩 ${state.streak}`, true);
+
+          if (state.mode === "unlimited" && state.streak === 15 && !state.seatToastShown) {
+            state.seatToastShown = true;
+            showSeatToast();
+          }
+
+          box.className = "feedback-box feedback-ok";
+          $("feedbackTitle").textContent = `✓ ถูกต้อง! (Steak ${state.streak})`;
+        } else {
+          state.streak = 0;
+          state.wrongStreak += 1;
+          if (state.mode === "survival") state.lives -= 1;
+          playWrongSound();
+          triggerPopup("STEAK LOST!", false);
+
+          const card = $("streakCard");
+          card.classList.remove("steak-shake");
+          void card.offsetWidth;
+          card.classList.add("steak-shake");
+
+          box.className = "feedback-box feedback-bad";
+          $("feedbackTitle").textContent = `✕ ยังไม่ถูก — เฉลย: ${item.meaning}`;
+        }
+
+        $("feedbackExplain").textContent = item.explain;
+        $("feedbackExample").textContent = `ตัวอย่าง: "${item.example}"`;
+
+        state.history.push({ item, pickedMeaning, isCorrect });
+        updateHud();
+
+        if (!isCorrect && state.mode === "unlimited" && state.wrongStreak > 0 && state.wrongStreak % 5 === 0) {
+          openDek71Overlay();
+          return;
+        }
+
+        if (state.mode === "survival" && state.lives <= 0) {
+          setTimeout(() => finishGame(), 550);
+          return;
+        }
+
+        $("nextRow").classList.remove("hidden");
+        try {
+          $("nextBtn").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (_) {}
+      }
+
+      function startGame(mode) {
+        clearTimer();
+        closeDek71Overlay();
+        getAudioCtx();
+
+        state.mode = mode;
+        state.streak = 0;
+        state.wrongStreak += 1;
+        state.bestRunStreak = 0;
+        state.seatToastShown = false;
+        state.answered = 0;
+        state.correct = 0;
+        state.lives = 3;
+        state.timeLeft = 60;
+        state.deck = buildDeck(mode, null);
+        state.deckPos = 0;
+        state.currentItem = null;
+        state.currentChoices = null;
+        state.isAnswering = false;
+        state.ended = false;
+        state.history = [];
+        state.reviewFilter = "all";
+        clearSeatToast();
+
+        showScreen("game");
+        nextQuestion();
+
+        if (mode === "timed") {
+          state.timerId = setInterval(() => {
+            if (state.ended) return;
+            state.timeLeft -= 1;
+            updateHud();
+            if (state.timeLeft <= 0) finishGame();
+          }, 1000);
+        }
+      }
+
+      function finishGame() {
+        if (state.ended) return;
+        state.ended = true;
+        state.isAnswering = false;
+        clearTimer();
+        clearSeatToast();
+        closeDek71Overlay();
+
+        const acc = state.answered > 0 ? Math.round((state.correct / state.answered) * 100) : 0;
+        $("sumRunStreak").textContent = `🥩 ${state.bestRunStreak}`;
+        $("sumAccuracy").textContent = `${acc}%`;
+        $("sumRatio").textContent = `${state.correct} / ${state.answered}`;
+
+        setReviewFilter("all");
+        showScreen("summary");
+      }
+
+      function setReviewFilter(filter) {
+        state.reviewFilter = filter;
+        $("filterAllBtn").className = filter === "all" ? "btn btn-red" : "btn btn-ghost";
+        $("filterAllBtn").style.padding = "7px 13px";
+        $("filterAllBtn").style.fontSize = "12px";
+
+        $("filterWrongBtn").className = filter === "wrong" ? "btn btn-red" : "btn btn-ghost";
+        $("filterWrongBtn").style.padding = "7px 13px";
+        $("filterWrongBtn").style.fontSize = "12px";
+
+        const rows = filter === "wrong" ? state.history.filter(h => !h.isCorrect) : state.history;
+        $("reviewCountText").textContent = String(rows.length);
+
+        const list = $("reviewList");
+        list.innerHTML = "";
+
+        if (rows.length === 0) {
+          const empty = document.createElement("div");
+          empty.style.textAlign = "center";
+          empty.style.padding = "20px";
+          empty.style.color = "var(--muted)";
+          empty.style.fontWeight = "700";
+          empty.textContent = filter === "wrong" ? "ยอดเยี่ยม! ไม่มีข้อที่ตอบผิดเลย" : "ยังไม่มีประวัติการตอบในรอบนี้";
+          list.appendChild(empty);
+          return;
+        }
+
+        rows.forEach((entry, idx) => {
+          const div = document.createElement("div");
+          div.className = "review-item" + (entry.isCorrect ? "" : " is-wrong");
+
+          const top = document.createElement("div");
+          top.className = "row-wrap";
+          const wordEl = document.createElement("strong");
+          wordEl.style.color = "var(--red-900)";
+          wordEl.style.fontSize = "15px";
+          wordEl.textContent = `${idx + 1}. ${entry.item.word}`;
+          const badge = document.createElement("span");
+          badge.className = "pill " + (entry.isCorrect ? "pill-amber" : "pill-red");
+          badge.textContent = entry.isCorrect ? "✓ ถูก" : "✕ ผิด";
+          top.appendChild(wordEl);
+          top.appendChild(badge);
+
+          const meaning = document.createElement("div");
+          meaning.style.fontSize = "13px";
+          meaning.style.fontWeight = "700";
+          meaning.style.marginTop = "4px";
+          meaning.textContent = `เฉลย: ${entry.item.meaning}`;
+
+          const picked = document.createElement("div");
+          picked.style.fontSize = "12px";
+          picked.style.color = "var(--muted)";
+          picked.textContent = `คุณเลือก: ${entry.pickedMeaning}`;
+
+          const ex = document.createElement("div");
+          ex.style.fontSize = "12px";
+          ex.style.fontStyle = "italic";
+          ex.style.color = "var(--muted)";
+          ex.style.marginTop = "2px";
+          ex.textContent = `"${entry.item.example}"`;
+
+          div.appendChild(top);
+          div.appendChild(meaning);
+          div.appendChild(picked);
+          div.appendChild(ex);
+          list.appendChild(div);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. EVENT BINDING
+      // -----------------------------------------------------------------------
+      $("brandHomeBtn").addEventListener("click", () => {
+        clearTimer();
+        clearSeatToast();
+        closeDek71Overlay();
+        state.ended = true;
+        showScreen("home");
+      });
+
+      $("soundToggleBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        $("soundToggleBtn").textContent = soundEnabled ? "🔊 เสียงเปิด" : "🔇 เสียงปิด";
+        if (soundEnabled) getAudioCtx();
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode") || "unlimited";
+          startGame(mode);
+        });
+      });
+
+      $("resetCycleBtn").addEventListener("click", () => {
+        seenIds = new Set();
+        saveSeenIds();
+        updateSeenProgress();
+      });
+
+      $("choiceA").addEventListener("click", () => answerChoice("A"));
+      $("choiceB").addEventListener("click", () => answerChoice("B"));
+      $("nextBtn").addEventListener("click", () => {
+        if (!state.ended && !state.isModalOpen && state.isAnswering) nextQuestion();
+      });
+
+      $("endRunBtn").addEventListener("click", finishGame);
+      $("endRunImmediateBtn").addEventListener("click", finishGame);
+
+      $("dek71ReplayBtn").addEventListener("click", playBooJeerSound);
+      $("dek71ContinueBtn").addEventListener("click", () => {
+        closeDek71Overlay();
+        $("nextRow").classList.remove("hidden");
+        try {
+          $("nextBtn").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (_) {}
+      });
+      $("dek71EndBtn").addEventListener("click", finishGame);
+
+      $("playAgainBtn").addEventListener("click", () => startGame(state.mode));
+      $("backHomeBtn").addEventListener("click", () => showScreen("home"));
+      $("filterAllBtn").addEventListener("click", () => setReviewFilter("all"));
+      $("filterWrongBtn").addEventListener("click", () => setReviewFilter("wrong"));
+
+      document.addEventListener("keydown", e => {
+        if (state.isModalOpen) {
+          if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            $("dek71ContinueBtn").click();
+          }
+          return;
+        }
+        if (state.screen !== "game" || state.ended) return;
+        const key = (e.key || "").toLowerCase();
+        if (!state.isAnswering) {
+          if (key === "a" || e.key === "ArrowLeft") answerChoice("A");
+          if (key === "b" || e.key === "ArrowRight") answerChoice("B");
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+
+      updateSeenProgress();
+    })();
+  </script>
+</body>
+</html>
